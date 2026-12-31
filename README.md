@@ -1,6 +1,6 @@
 # Lethean
 
-**v1.1.0** — local-first privacy cleanup suite. No subscriptions, no cloud, no telemetry.
+**v1.2.0** — local-first privacy cleanup suite. No subscriptions, no cloud, no telemetry.
 
 > **Beta software — read this first.** Lethean is not perfect and will not behave
 > perfectly. You will run into issues; fixes land continuously as they are found.
@@ -211,7 +211,7 @@ That pairing is the daily-driver stack this project was developed on. Full attri
 
 ## Versioning
 
-Current version **1.1.0** (2026-12-30). Full history in-app: Settings → Changelog. The 0.x
+Current version **1.2.0** (2026-12-30). Full history in-app: Settings → Changelog. The 0.x
 line was development; v1.0.0 was the first public release; the 1.x line is actively built
 out — feature rounds ship with the battery green and a changelog entry.
 

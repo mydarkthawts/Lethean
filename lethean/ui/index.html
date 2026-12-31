@@ -231,6 +231,9 @@ tr:last-child td{border-bottom:none}
 .doccard p{margin:8px 0;font-size:13.5px;line-height:1.65;color:var(--txt2)}
 .doccard ul{margin:8px 0;padding-left:20px}
 .doccard li{font-size:13.5px;line-height:1.6;color:var(--txt2);margin-bottom:4px}
+.docshot{margin:10px 0 4px}
+.docshot img{width:100%;max-width:760px;border:1px solid var(--line);border-radius:10px;display:block}
+.docshot figcaption{font-size:12.5px;color:var(--txt2);margin-top:6px;line-height:1.5}
 .doccard ol{margin:8px 0;padding-left:20px}
 .doccard ol li{margin-bottom:6px}
 /* mobile drawer */
@@ -1537,6 +1540,9 @@ async function checkBrokerMails(){
 // translated UI strings — to record a release, bump __version__ in lethean/__init__.py
 // and prepend an entry here; no catalog work needed.
 const CHANGELOG = [
+  {v:'1.2.0', date:'2026-12-30', items:[
+    'In-app Quick Start & FAQ visual guide (round 46): six key pages — home, public footprint, data brokers, data hygiene, templates, network — now carry lazy-loaded in-app-size screenshots (760 px webp copies from the sanitized-fixture capture pipeline, 21–30 KB each) served by a new /shots static route, with captions translated into all eight locales. Roadmap item retired.',
+  ]},
   {v:'1.1.0', date:'2026-12-30', items:[
     'Frictionless login sweep (round 45): every connector whose auth is a live web session now opens a handoff door — log in as usual in a visible window and the app picks up what the platform needs automatically. Discord reads its token from the logged-in window (no extension, no DevTools, no pasting); X, LinkedIn and Steam take named session cookies straight into their fields; Gyazo, Nextdoor, TripAdvisor, WhatsApp, Yelp and Snapchat take the full cookie header. 22 of 54 connectors now carry a door. API/OAuth/password platforms (GitHub, Reddit, Meta, IMAP mail…) stay setup-only by platform design, and their hints say so honestly. Roadmap item "8 session-auth connectors" retired — shipped.',
   ]},
@@ -1788,7 +1794,6 @@ const CHANGELOG = [
 ];
 const ROADMAP = [
   'Wave-2 adults backlog + connector vetting — unblocked by the owner’s live-IP sign-off (several residential/hotspot passes, results accepted): the Stripchat/BongaCams footer URLs (research/adults-wave2-feasibility.md), the eBay deletion connector (its portal is hCaptcha-walled even logged out — feasibility gate first) and Facebook Marketplace vetting',
-  'In-app Quick Start & FAQ screenshots — a visual guide: ~6 key pages (home, footprint, brokers, hygiene, templates, network), lazy-loaded, in-app-size copies, captions in all 8 locales; needs a static route for docs/screenshots; freshness enforced by the pre-push gate; the sanitized-fixture capture pipeline is the mandatory path — no real machine data in any shipped shot',
   'Connector-list status fan-out (/api/platforms) — renders never wait on it, and unconfigured webflow connectors answer instantly instead of probing live. Remaining for profiles with many CONFIGURED webflow connectors: a per-probe budget or stale-while-revalidate cache for the list endpoint',
 ];
 const CREDITS = [
@@ -2768,6 +2773,7 @@ function docsView(){
   </div>
 
   <div class="card doccard" id="d-home"><h3>${t('Home')}</h3>
+    <figure class="docshot"><img src="/shots/home.webp" alt="${t('Home — the live dashboard: stat cards, recent jobs and the 30-day cleanup chart.')}" loading="lazy"><figcaption>${t('Home — the live dashboard: stat cards, recent jobs and the 30-day cleanup chart.')}</figcaption></figure>
     <p>${t("The live dashboard: totals across all platforms (items stored / still present / removed), accounts connected, broker opt-out progress, live footprint exposures, archive bundles and jobs running right now — plus recent jobs, recently found items, recent removals and a 30-day cleanup chart. The stat cards are clickable and jump to the section they measure. The profile switcher at the top left changes which identity you're looking at. Below the stat cards, a second row of status tiles shows feature recency and progress the cards don't carry: last network and footprint scan, open adults cases, autostart mode, last backup, update state, consent and hygiene opt-out progress.")}</p>
   </div>
 
@@ -2807,6 +2813,7 @@ function docsView(){
   </div>
 
   <div class="card doccard" id="d-footprint"><h3>${t('Public footprint')}</h3>
+    <figure class="docshot"><img src="/shots/footprint.webp" alt="${t('Public footprint — your identity everywhere it shows up on the open web, with first/last-seen tracking.')}" loading="lazy"><figcaption>${t('Public footprint — your identity everywhere it shows up on the open web, with first/last-seen tracking.')}</figcaption></figure>
     <ul>
       <li>${t('Scans your identity (name / email / phone / handles) against breach databases (HIBP — free API key optional), Gravatar, GitHub and live web search. Hits are stored with first-seen / last-seen timestamps.')}</li>
       <li>${t('Since v0.4.24 the scan also runs DuckDuckGo AND Bing, plus targeted operator sweeps for paste-site leaks, forgotten public cloud buckets (S3 / Google Storage / Azure / Drive) and leaked documents — each hit labelled with its own source chip. An optional EmailRep key (emailrep.io, free) adds an email-reputation row.')}</li>
@@ -2818,6 +2825,7 @@ function docsView(){
   </div>
 
   <div class="card doccard" id="d-brokers"><h3>${t('Data brokers')}</h3>
+    <figure class="docshot"><img src="/shots/brokers-priority.webp" alt="${t('Data brokers — the opt-out catalog with the top-priority tab and per-broker status tracking.')}" loading="lazy"><figcaption>${t('Data brokers — the opt-out catalog with the top-priority tab and per-broker status tracking.')}</figcaption></figure>
     <ul>
       <li>${t('<b>Catalog of 1,287 brokers</b> — people-search sites, advertising/data brokers and public-records aggregators, plus 568 California-registered marketing & data firms behind the CCPA-registry switch. Credit, screening & employment entries live under Data Hygiene.')}</li>
       <li><span class="badge">auto</span> ${t('plain HTML form submitted directly')} · <span class="badge plat">browser</span> ${t('real Chromium with in-house captcha solving (reCAPTCHA / hCaptcha / Cloudflare Turnstile, no third-party solver)')} · <span class="badge">manual</span> ${t('deep link + status tracking.')}</li>
@@ -2829,6 +2837,7 @@ function docsView(){
   </div>
 
   <div class="card doccard" id="d-hygiene"><h3>${t('Data hygiene')}</h3>
+    <figure class="docshot"><img src="/shots/hygiene-credit.webp" alt="${t('Data hygiene — credit freezes and the rest of the identity workflow, with per-bureau status.')}" loading="lazy"><figcaption>${t('Data hygiene — credit freezes and the rest of the identity workflow, with per-bureau status.')}</figcaption></figure>
     <p>${t('The identity workflow — seven tabs, one per job:')}</p>
     <ul>
       <li>${t('<b>Credit freezes</b> — credit freeze, 7-year fraud alert and the FCRA prescreen opt-out at Equifax / Experian / TransUnion plus the minor bureaus (Chex, Innovis, LexisNexis, MicroBilt, NCTUE), each with phone + mail fallbacks.')}</li>
@@ -2842,6 +2851,7 @@ function docsView(){
   </div>
 
   <div class="card doccard" id="d-network"><h3>${t('Network scanner')}</h3>
+    <figure class="docshot"><img src="/shots/network.webp" alt="${t('Network — LAN scanner with vendor lookup, first/last-seen history and scan diffs.')}" loading="lazy"><figcaption>${t('Network — LAN scanner with vendor lookup, first/last-seen history and scan diffs.')}</figcaption></figure>
     <p>${t('A built-in LAN tool (its own Network section in the sidebar): it sweeps your local subnet and lists every client it finds — IP, MAC, vendor (IEEE OUI lookup) and a best guess of what the device is. Click any row for details on that client.')}</p>
     <ul>
       <li>${t('<b>On demand + scheduled</b> — “Scan now” runs a sweep; optionally enable an automatic run (every 1/6/12/24 h) and timestamped JSON archives of each scan for record keeping. The subnet is auto-detected but editable.')}</li>
@@ -2878,6 +2888,7 @@ function docsView(){
   </div>
 
   <div class="card doccard" id="d-templates"><h3>${t('Templates')}</h3>
+    <figure class="docshot"><img src="/shots/templates.webp" alt="${t('Templates — pick a letter, fill the fields, live preview, copy or download. You send it.')}" loading="lazy"><figcaption>${t('Templates — pick a letter, fill the fields, live preview, copy or download. You send it.')}</figcaption></figure>
     <p>${t('Eight ready-made letters — DMCA takedown, NCII (intimate-image) removal, cease & desist, GDPR/CCPA erasure request (DSAR), account & data deletion, broker opt-out, content removal and de-indexing. The Hygiene and Adults pages link straight into the right ones.')}</p>
   </div>
 

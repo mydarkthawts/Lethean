@@ -191,6 +191,16 @@ def _migrate_net_archive_names() -> int:
 
 app = FastAPI(title="Lethean", lifespan=_lifespan)
 
+# Round 46: in-app-size screenshot copies for the Quick start & FAQ page
+# (docs/screenshots/inapp, produced by the sanitized-fixture capture
+# pipeline). check_dir=False keeps imports alive on a fresh clone before
+# the first capture run; the route 404s until the copies exist.
+from fastapi.staticfiles import StaticFiles  # noqa: E402
+_SHOTS_DIR = (Path(__file__).resolve().parent.parent / "docs"
+              / "screenshots" / "inapp")
+app.mount("/shots", StaticFiles(directory=str(_SHOTS_DIR), check_dir=False),
+          name="shots")
+
 
 def _make_store() -> "Store":
     """Build the module-level store. Indirected so the constructor never runs

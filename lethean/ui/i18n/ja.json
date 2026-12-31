@@ -1023,5 +1023,11 @@
   "{u} search hits couldn’t be verified and weren’t counted": "検証できなかった検索ヒット {u} 件は計上しませんでした",
   "⚠ Gateway MAC changed for {ip} — possible ARP spoofing. See the banner above.": "⚠ {ip} のゲートウェイMACが変化 —ARPスプーフィングの可能性。上のバナーを確認。",
   "🔒 Lock now": "🔒 今すぐロック",
-  "Save session": "セッションを保存"
+  "Save session": "セッションを保存",
+  "Home — the live dashboard: stat cards, recent jobs and the 30-day cleanup chart.": "ホーム — ライブダッシュボード：統計カード、最近のジョブ、30日クリーンアップグラフ。",
+  "Public footprint — your identity everywhere it shows up on the open web, with first/last-seen tracking.": "パブリックフットプリント — オープンウェブ上に現れるあなたの姿を、初回/最終確認付きで追跡。",
+  "Data brokers — the opt-out catalog with the top-priority tab and per-broker status tracking.": "データブローカー — 優先タブとブローカー毎の状態追跡付きのオプトアウトカタログ。",
+  "Data hygiene — credit freezes and the rest of the identity workflow, with per-bureau status.": "データ衛生 — クレジットフリーズを含む身分ワークフロー全体と、各信用調査機関の状態追跡。",
+  "Templates — pick a letter, fill the fields, live preview, copy or download. You send it.": "テンプレート — 手紙を選び、項目を入力し、ライブプレビューでコピーまたはダウンロード。送信するのはあなた。",
+  "Network — LAN scanner with vendor lookup, first/last-seen history and scan diffs.": "ネットワーク — ベンダー検索、初回/最終確認履歴、スキャン差分付きの LAN スキャナー。"
 }

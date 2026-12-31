@@ -1023,5 +1023,11 @@
   "{u} search hits couldn’t be verified and weren’t counted": "{u} resultados de búsqueda no se pudieron verificar y no se contaron",
   "⚠ Gateway MAC changed for {ip} — possible ARP spoofing. See the banner above.": "⚠ La MAC del gateway de {ip} cambió — posible ARP spoofing. Mira el aviso arriba.",
   "🔒 Lock now": "🔒 Bloquear ahora",
-  "Save session": "Guardar sesión"
+  "Save session": "Guardar sesión",
+  "Home — the live dashboard: stat cards, recent jobs and the 30-day cleanup chart.": "Inicio — el panel en vivo: tarjetas de estadísticas, trabajos recientes y el gráfico de limpieza de 30 días.",
+  "Public footprint — your identity everywhere it shows up on the open web, with first/last-seen tracking.": "Huella pública — tu identidad en todo el web abierto, con seguimiento de primera/última vez vista.",
+  "Data brokers — the opt-out catalog with the top-priority tab and per-broker status tracking.": "Corredores de datos — el catálogo de opt-out con pestaña de prioridad y estado por corredor.",
+  "Data hygiene — credit freezes and the rest of the identity workflow, with per-bureau status.": "Higiene de datos — congelaciones de crédito y el resto del flujo de identidad, con estado por buró.",
+  "Templates — pick a letter, fill the fields, live preview, copy or download. You send it.": "Plantillas — elige una carta, rellena los campos, vista previa en vivo, copia o descarga. Tú la envías.",
+  "Network — LAN scanner with vendor lookup, first/last-seen history and scan diffs.": "Red — escáner LAN con búsqueda de proveedor, historial de primera/última vez y diferencias de escaneo."
 }
