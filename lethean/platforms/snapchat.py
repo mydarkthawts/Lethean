@@ -213,15 +213,14 @@ class SnapchatConnector(Connector):
     kinds = ["message"]
     delete_delay = 0.5
     login_hint = (
-        "Log in to snapchat.com/web, DevTools → Network → any request to web.snapchat.com → "
-        "copy the full Authorization header value (starts with 'Bearer '). Optionally paste your own "
-        "UUID (View Source on snapchat.com/web, search 'uuid') so we can tag which messages are yours."
+        "Click Connect and log in as usual in the window that opens \u2014 the session cookies are picked up from the session automatically. Optionally paste your own UUID so we can tag which messages are yours; the Authorization Bearer value stays a manual fallback where the web session doesn\u2019t carry it."
     )
     auth_fields = [
         ("bearer_token", "Authorization header value from web.snapchat.com requests"),
         ("my_uuid", "Your UUID (optional — makes sender tagging reliable)"),
         ("cookie_header", "Full Cookie header (optional, helps if the token expires)"),
     ]
+    door = {"url": "https://www.snapchat.com/", "mode": "cookies", "field": "cookie_header"}
 
     # -- helpers ------------------------------------------------------------------
     def _bearer(self) -> str:

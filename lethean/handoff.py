@@ -66,7 +66,42 @@ def _cmd(sid: str, cmd: str):
     return {"err": "handoff worker did not answer in time"}
 
 
-def _worker(sid: str, url: str, headed: bool):
+def _harvest_payload(ctx, page, mode, spec):
+    """Round 45: a door saves whatever its connector needs, not one hardcoded
+    field — the full cookie header (`cookies`), named session cookies mapped
+    into config fields (`cookies_named`), or localStorage keys (`localstorage`,
+    Discord's token). Values are returned; the server is what writes them."""
+    spec = spec or {}
+    if mode == "localstorage":
+        keys = [k for k, _ in spec.get("pairs", [])]
+        vals = page.evaluate(
+            "(keys) => { const out = {};"
+            " for (const st of [window.localStorage, window.sessionStorage])"
+            "   for (const k of keys)"
+            "     if (!(k in out) && st.getItem(k)) out[k] = st.getItem(k);"
+            " return out; }", keys) or {}
+        fields = {f: vals[k] for k, f in spec.get("pairs", []) if vals.get(k)}
+        if not fields:
+            raise RuntimeError("the logged-in session holds none of the keys we "
+                               "look for — finish the login in the window first")
+        return {"fields": fields}
+    jars = [c for c in ctx.cookies() if c.get("value")]
+    if not jars:
+        raise RuntimeError("handoff session holds no cookies yet — finish the "
+                           "login/challenge in the window first")
+    if mode == "cookies_named":
+        have = {c["name"]: c["value"] for c in jars}
+        fields = {f: have[n] for n, f in spec.get("pairs", []) if n in have}
+        if not fields:
+            raise RuntimeError("none of the session cookies we look for are set "
+                               "yet — finish the login in the window first")
+        return {"fields": fields}
+    header = "; ".join(f"{c['name']}={c['value']}" for c in jars)
+    return {"field": spec.get("field", "cookie"), "value": header}
+
+
+def _worker(sid: str, url: str, headed: bool, mode: str = "cookies",
+            spec: dict | None = None):
     """Own thread + own playwright instance; the owner interacts in the window."""
     browser = None
     try:
@@ -87,14 +122,8 @@ def _worker(sid: str, url: str, headed: bool):
                     break  # harvested or cancelled from the UI thread
                 if cmd == "harvest":
                     try:
-                        jars = [c for c in ctx.cookies() if c.get("value")]
-                        if not jars:
-                            raise RuntimeError(
-                                "handoff session holds no cookies yet — finish "
-                                "the login/challenge in the window first")
-                        header = "; ".join(f"{c['name']}={c['value']}"
-                                           for c in jars)
-                        _set(sid, cmd=None, cmd_result={"ok": header})
+                        payload = _harvest_payload(ctx, page, mode, spec)
+                        _set(sid, cmd=None, cmd_result={"ok": payload})
                     except Exception as e:  # noqa: BLE001 — honest failure
                         _set(sid, cmd=None, cmd_result={"err": str(e)[:200]})
                 elif cmd == "close":
@@ -124,19 +153,23 @@ def _worker(sid: str, url: str, headed: bool):
                 pass
 
 
-def start(platform: str, url: str, headed: bool = True) -> dict:
+def start(platform: str, url: str, headed: bool = True, mode: str = "cookies",
+          spec: dict | None = None) -> dict:
     with _LOCK:
         sid = uuid.uuid4().hex[:12]
         _SESSIONS[sid] = {"platform": platform, "url": url, "headed": headed,
+                          "mode": mode, "spec": spec or {},
                           "status": "starting", "ready": False, "detail": "",
                           "cmd": None, "cmd_result": None}
-    threading.Thread(target=_worker, args=(sid, url, headed),
+    threading.Thread(target=_worker, args=(sid, url, headed, mode, spec),
                      daemon=True, name=f"handoff-{sid}").start()
     return {"id": sid, **dict(_SESSIONS[sid])}
 
 
-def harvest(sid: str) -> str:
-    """Cookie header of the handoff session, computed on the worker thread."""
+def harvest(sid: str) -> dict:
+    """Harvest payload of the handoff session, computed on the worker thread:
+    {'field', 'value'} for a full cookie header, or {'fields': {...}} for named
+    cookies / localStorage keys. Round 45."""
     res = _cmd(sid, "harvest")
     if res is None:
         raise RuntimeError("no such handoff session")

@@ -70,14 +70,14 @@ class XConnector(Connector):
     display_name = "Twitter/X"
     kinds = ["post", "like", "message"]  # retweets/reposts are posts too (flagged in extra)
     login_hint = (
-        "Paste the auth_token and ct0 cookies from x.com (DevTools → Application → Cookies). "
-        "Or use the auto-capture button, which opens a browser window for you to log in."
+        "Click Connect and log in as usual in the window that opens \u2014 auth_token, ct0 and twid are picked up from the session automatically. Advanced fallback: paste the cookies manually."
     )
     auth_fields = [
         ("auth_token", "auth_token cookie"),
         ("ct0", "ct0 cookie"),
         ("twid", "twid cookie (optional)"),
     ]
+    door = {"url": "https://x.com/login", "mode": "cookies_named", "pairs": [["auth_token", "auth_token"], ["ct0", "ct0"], ["twid", "twid"]]}
     delete_delay = 0.6
 
     # -- setup -----------------------------------------------------------------

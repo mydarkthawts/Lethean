@@ -59,12 +59,12 @@ class GyazoConnector(Connector):
     kinds = ["image"]
     delete_delay = 0.6
     login_hint = (
-        "Log in to gyazo.com, then DevTools → Network → any gyazo.com request → copy the full "
-        "`cookie` header value. Free-tier images expire after ~30 days, so this covers what's alive."
+        "Click Connect and log in as usual in the window that opens \u2014 the full cookie header is picked up from the session automatically. Free-tier images expire after ~30 days, so this covers what\u2019s alive."
     )
     auth_fields = [
         ("cookie_header", "Full cookie header value from a gyazo.com request"),
     ]
+    door = {"url": "https://gyazo.com/", "mode": "cookies", "field": "cookie_header"}
 
     # -- helpers ------------------------------------------------------------------
     def _cookie(self) -> str:

@@ -588,7 +588,10 @@ def platforms(profile: str = "default"):
                 # connectors — webflow ones via account_url, legacy ones via
                 # handoff_url. The UI button keys off this flag.
                 "handoff": bool(hasattr(cls, "account_url")
-                                or getattr(cls, "handoff_url", "")),
+                                or getattr(cls, "handoff_url", "")
+                                or getattr(cls, "door", {})),
+                "handoff_mode": (getattr(cls, "door", {}) or {}).get("mode",
+                                                                      "cookies"),
                 "needs_authorize": hasattr(cls, "auth_url"),
                 "has_device_flow": hasattr(cls, "start_device_flow"),
                 "status": st,
@@ -611,14 +614,18 @@ def handoff_start(body: dict = Body(...)):
     # cookie-auth connectors hand off at their declared handoff_url (the login
     # wall the owner passes themselves). Token/OAuth connectors declare neither
     # and are refused — there is no cookie for handoff to harvest there.
+    door = getattr(c, "door", {}) or {}
     url = (c.account_url() if hasattr(c, "account_url")
            else str(getattr(c, "handoff_url", "") or ""))
+    if not url:  # round 45: session doors — the login wall the door opens
+        url = str(door.get("url", ""))
     if not url:
-        raise HTTPException(400, "handoff is for cookie-auth connectors "
-                                 "(webflow account_url or handoff_url)")
+        raise HTTPException(400, "handoff is for session connectors "
+                                 "(webflow account_url, handoff_url or a door)")
     if bool(body.get("headed", True)):
         audit_browser(prof, name, "handoff")  # round 49: window audit trail
-    return handoff.start(name, url, headed=bool(body.get("headed", True)))
+    return handoff.start(name, url, headed=bool(body.get("headed", True)),
+                         mode=door.get("mode", "cookies"), spec=door)
 
 
 @app.get("/api/handoff/{sid}")
@@ -637,15 +644,23 @@ def handoff_harvest(sid: str, body: dict = Body(...)):
         raise HTTPException(404, "no such handoff session")
     name, prof = s.get("platform"), _prof(body.get("profile") or "default")
     try:
-        header = handoff.harvest(sid)
+        payload = handoff.harvest(sid)
     except RuntimeError as e:
         raise HTTPException(409, str(e))
     cfg = store.get_config(name, prof) or {}
-    cfg["cookie"] = header
+    saved = 0
+    if "field" in payload:  # full cookie header into one field
+        cfg[payload["field"]] = payload["value"]
+        saved = 1
+    for k, v in (payload.get("fields") or {}).items():  # named cookies / LS keys
+        cfg[k] = v
+        saved += 1
+    c = _connector(name, prof)
+    cfg.update((getattr(c, "door", {}) or {}).get("defaults") or {})
     store.set_config(name, cfg, prof)
     handoff.close(sid, "saved")
-    # never echo the cookies back — only how many made it in
-    return {"status": "saved", "cookies": header.count(";") + 1}
+    # never echo the secrets back — only how many fields made it in
+    return {"status": "saved", "saved": saved}
 
 
 @app.post("/api/handoff/{sid}/cancel")

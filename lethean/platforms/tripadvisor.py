@@ -73,15 +73,13 @@ class TripAdvisorConnector(Connector):
     kinds = ["review"]
     delete_delay = 1.0
     login_hint = (
-        "Log in to tripadvisor.com, open your profile and copy the username from its URL "
-        "(/Profile/<username>), then paste the full cookie header of a tripadvisor.com request "
-        "(DevTools → Network). TripAdvisor runs DataDome: on VPN/datacenter IPs it may show a "
-        "captcha — status will say so."
+        "Click Connect and log in as usual in the window that opens \u2014 the cookie header is picked up from the session automatically; paste your profile username (from /Profile/<username>) if asked. TripAdvisor runs DataDome: on VPN/datacenter IPs it may show a captcha."
     )
     auth_fields = [
         ("username", "Your Tripadvisor username (from your profile URL)"),
         ("cookie_header", "Full cookie header value from tripadvisor.com requests"),
     ]
+    door = {"url": "https://www.tripadvisor.com/", "mode": "cookies", "field": "cookie_header"}
 
     # -- helpers ------------------------------------------------------------------
     def _cookie(self) -> str:

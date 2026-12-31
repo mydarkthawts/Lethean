@@ -44,14 +44,13 @@ class YelpConnector(Connector):
     kinds = ["review"]
     delete_delay = 0.8
     login_hint = (
-        "Log in to yelp.com, open your profile and copy the userid from its URL "
-        "(userdetails?userid=...), then paste the full cookie header of a www.yelp.com request "
-        "(DevTools → Network). If Yelp shows a bot check (VPN/datacenter IP), status will say so."
+        "Click Connect and log in as usual in the window that opens \u2014 the cookie header is picked up from the session automatically; paste your userid (from userdetails?userid=...) if asked. If Yelp shows a bot check (VPN/datacenter IP), status will say so."
     )
     auth_fields = [
         ("userid", "Your userid (from your profile URL)"),
         ("cookie_header", "Full cookie header value from www.yelp.com requests"),
     ]
+    door = {"url": "https://www.yelp.com/login", "mode": "cookies", "field": "cookie_header"}
 
     # -- helpers ------------------------------------------------------------------
     def _cookie(self) -> str:

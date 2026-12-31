@@ -364,7 +364,7 @@
   "Hand off": "Passer la main",
   "Handles, comma-separated (e.g. jordan, @jordan)": "Identifiants, séparés par des virgules (ex. jordan, @jordan)",
   "Handoff closed: {s}": "Passation terminée : {s}",
-  "Handoff harvested — {n} cookies saved.": "Passation récoltée — {n} cookies enregistrés.",
+  "Handoff saved — {n} field(s) updated.": "Passation enregistrée — {n} champ(s) mis à jour.",
   "Handoff window opened — finish the challenge or login in it.": "Fenêtre de passation ouverte — terminez-y le défi ou la connexion.",
   "Harvest cookies": "Récolter les cookies",
   "Headless mode always starts quietly — there is no desktop to open a tab on.": "Le mode headless démarre toujours discrètement — il n'y a pas de bureau pour ouvrir un onglet.",
@@ -1022,5 +1022,6 @@
   "{n} sites": "{n} sites",
   "{u} search hits couldn’t be verified and weren’t counted": "{u} résultats de recherche n’ont pas pu être vérifiés et n’ont pas été comptés",
   "⚠ Gateway MAC changed for {ip} — possible ARP spoofing. See the banner above.": "⚠ La MAC de la passerelle {ip} a changé — ARP spoofing possible. Voir le bandeau ci-dessus.",
-  "🔒 Lock now": "🔒 Verrouiller maintenant"
+  "🔒 Lock now": "🔒 Verrouiller maintenant",
+  "Save session": "Enregistrer la session"
 }

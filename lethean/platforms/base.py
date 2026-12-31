@@ -234,6 +234,14 @@ class Connector(abc.ABC):
     # window and logs into, so the session cookies can be harvested into the
     # `cookie` config field the paste path fills. Empty = handoff not offered.
     handoff_url: str = ""
+    # Round 45: session door — for connectors whose auth is a live web session
+    # but that declare no handoff_url today. {"url": login wall, "mode":
+    # "cookies" | "cookies_named" | "localstorage", plus mode-specific keys}.
+    # The handoff window opens here and whatever the connector needs is picked
+    # up automatically: the full cookie header, named session cookies into
+    # their config fields, or localStorage keys (Discord's token). Empty = no
+    # door — API/OAuth/password connectors stay setup-only by platform design.
+    door: dict = {}
     batch_size: int = 1            # items per delete_batch call (1 = one at a time)
     delete_delay: float = 0.2      # seconds between single deletes (rate-limit pacing)
 

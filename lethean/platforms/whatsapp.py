@@ -44,15 +44,14 @@ class WhatsAppConnector(Connector):
     kinds = ["message"]
     delete_delay = 0.5
     login_hint = (
-        "Log in to web.whatsapp.com, then DevTools → Application → Cookies → copy the value of the WASID cookie. "
-        "In Chats, list each chat you want scanned: a contact's phone number with country code (14155551234) "
-        "or a group ID from the group info screen (120363...@g.us), comma-separated."
+        "Click Connect and log in as usual in the window that opens \u2014 the WASID cookie is picked up from the session automatically. In Chats, list each chat you want scanned: a contact\u2019s phone number with country code (14155551234) or a group ID from the group info screen (120363...@g.us), comma-separated."
     )
     auth_fields = [
         ("wasid", "WASID cookie value (web.whatsapp.com)"),
         ("cookie_header", "Full Cookie header (optional — wins over WASID if pasted)"),
         ("chats", "Chats to scan (phone numbers / group IDs, comma-separated)"),
     ]
+    door = {"url": "https://web.whatsapp.com/", "mode": "cookies", "field": "cookie_header"}
 
     # -- helpers ------------------------------------------------------------------
     def _cookie(self) -> str:

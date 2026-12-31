@@ -657,7 +657,7 @@ function _handoffBar(s){
                           : t('Finish in the handoff window, then harvest.'))
                : t('Handoff window opened — finish the challenge or login in it.');
   bar.innerHTML = `<span style="font-size:12px">${st}</span>
-    <button class="small primary" onclick="handoffHarvest()">${t('Harvest cookies')}</button>
+    <button class="small primary" onclick="handoffHarvest()">${t('Save session')}</button>
     <button class="small" onclick="handoffCancel()">${t('Cancel handoff')}</button>`;
 }
 function _handoffEnd(){ clearInterval(_handoffPoll); _handoffPoll = null; _handoffSid = null;
@@ -681,7 +681,7 @@ async function handoffHarvest(){
   if(!_handoffSid) return;
   try{
     const r = await api('/api/handoff/'+_handoffSid+'/harvest', {method:'POST', body: JSON.stringify({profile:state.profile})});
-    toast(t('Handoff harvested — {n} cookies saved.', {n:r.cookies}), 5000, 'general');
+    toast(t('Handoff saved — {n} field(s) updated.', {n:r.saved}), 5000, 'general');
     _handoffEnd(); loadPlatforms().catch(()=>{}); render();
   }catch(e){ toast(e.message); }
 }
@@ -1537,6 +1537,9 @@ async function checkBrokerMails(){
 // translated UI strings — to record a release, bump __version__ in lethean/__init__.py
 // and prepend an entry here; no catalog work needed.
 const CHANGELOG = [
+  {v:'1.1.0', date:'2026-12-30', items:[
+    'Frictionless login sweep (round 45): every connector whose auth is a live web session now opens a handoff door — log in as usual in a visible window and the app picks up what the platform needs automatically. Discord reads its token from the logged-in window (no extension, no DevTools, no pasting); X, LinkedIn and Steam take named session cookies straight into their fields; Gyazo, Nextdoor, TripAdvisor, WhatsApp, Yelp and Snapchat take the full cookie header. 22 of 54 connectors now carry a door. API/OAuth/password platforms (GitHub, Reddit, Meta, IMAP mail…) stay setup-only by platform design, and their hints say so honestly. Roadmap item "8 session-auth connectors" retired — shipped.',
+  ]},
   {v:'1.0.2', date:'2026-12-30', items:[
     'v1.0.2 — roadmap hygiene: the pre-release live-IP pass and the GitHub-publish entry are retired (owner sign-off after several residential/hotspot passes; repo published, v1.0.0 release live, auto-updater verified end-to-end against it); the still-open wave-2 backlog (Stripchat/BongaCams footer URLs, eBay connector feasibility gate, Marketplace vetting) stays on the roadmap as its own entry. Full battery green at the bump (695).',
   ]},
@@ -1787,7 +1790,6 @@ const ROADMAP = [
   'Wave-2 adults backlog + connector vetting — unblocked by the owner’s live-IP sign-off (several residential/hotspot passes, results accepted): the Stripchat/BongaCams footer URLs (research/adults-wave2-feasibility.md), the eBay deletion connector (its portal is hCaptcha-walled even logged out — feasibility gate first) and Facebook Marketplace vetting',
   'In-app Quick Start & FAQ screenshots — a visual guide: ~6 key pages (home, footprint, brokers, hygiene, templates, network), lazy-loaded, in-app-size copies, captions in all 8 locales; needs a static route for docs/screenshots; freshness enforced by the pre-push gate; the sanitized-fixture capture pipeline is the mandatory path — no real machine data in any shipped shot',
   'Connector-list status fan-out (/api/platforms) — renders never wait on it, and unconfigured webflow connectors answer instantly instead of probing live. Remaining for profiles with many CONFIGURED webflow connectors: a per-probe budget or stale-while-revalidate cache for the list endpoint',
-  'In-app capture for the 8 session-auth connectors (round-42 backlog) — the connectors that lack a cookie-capture flow today (Hand off covers 12; these 8 need their own in-app capture or an honest setup-only path)',
 ];
 const CREDITS = [
   'FastAPI / Starlette (MIT), Uvicorn (BSD-3), httpx (BSD-3), Pydantic (MIT), python-multipart (BSD-3) — the web stack',

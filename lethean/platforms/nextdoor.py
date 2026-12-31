@@ -72,12 +72,12 @@ class NextdoorConnector(Connector):
     kinds = ["post"]
     delete_delay = 0.8
     login_hint = (
-        "Log in to nextdoor.com, then DevTools → Network → any www.nextdoor.com request → "
-        "copy the full `cookie` header value (needs sessionid + csrftoken)."
+        "Click Connect and log in as usual in the window that opens \u2014 the cookie header (sessionid + csrftoken) is picked up from the session automatically."
     )
     auth_fields = [
         ("cookie_header", "Full cookie header value from a nextdoor.com request"),
     ]
+    door = {"url": "https://www.nextdoor.com/", "mode": "cookies", "field": "cookie_header"}
 
     # -- helpers ------------------------------------------------------------------
     def _cookie(self) -> str:

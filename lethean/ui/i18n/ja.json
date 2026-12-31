@@ -364,7 +364,7 @@
   "Hand off": "引き継ぐ",
   "Handles, comma-separated (e.g. jordan, @jordan)": "ハンドルネーム（カンマ区切り、例: jordan, @jordan）",
   "Handoff closed: {s}": "引き継ぎ終了: {s}",
-  "Handoff harvested — {n} cookies saved.": "引き継ぎ取得 — Cookie {n} 件を保存。",
+  "Handoff saved — {n} field(s) updated.": "ハンドオフ保存 — {n} 項目を更新しました。",
   "Handoff window opened — finish the challenge or login in it.": "引き継ぎウィンドウを開きました。ウィンドウ内で検証またはログインを完了してください。",
   "Harvest cookies": "Cookie を取得",
   "Headless mode always starts quietly — there is no desktop to open a tab on.": "ヘッドレスモードは常に静かに起動します — タブを開くデスクトップはありません。",
@@ -1022,5 +1022,6 @@
   "{n} sites": "{n} サイト",
   "{u} search hits couldn’t be verified and weren’t counted": "検証できなかった検索ヒット {u} 件は計上しませんでした",
   "⚠ Gateway MAC changed for {ip} — possible ARP spoofing. See the banner above.": "⚠ {ip} のゲートウェイMACが変化 —ARPスプーフィングの可能性。上のバナーを確認。",
-  "🔒 Lock now": "🔒 今すぐロック"
+  "🔒 Lock now": "🔒 今すぐロック",
+  "Save session": "セッションを保存"
 }

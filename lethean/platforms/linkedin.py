@@ -60,13 +60,13 @@ class LinkedInConnector(Connector):
     kinds = ["post", "message", "follow"]
     delete_delay = 1.2
     login_hint = (
-        "Log in to linkedin.com normally, then DevTools (F12) → Application → Cookies → "
-        "linkedin.com, and paste the values of li_at and JSESSIONID here."
+        "Click Connect and log in as usual in the window that opens \u2014 li_at and JSESSIONID are picked up from the session automatically. Advanced fallback: paste the two values manually."
     )
     auth_fields = [
         ("li_at", "li_at cookie"),
         ("jsessionid", "JSESSIONID cookie"),
     ]
+    door = {"url": "https://www.linkedin.com/login", "mode": "cookies_named", "pairs": [["li_at", "li_at"], ["JSESSIONID", "jsessionid"]]}
 
     # -- client -----------------------------------------------------------------
     def _client(self) -> httpx.Client:

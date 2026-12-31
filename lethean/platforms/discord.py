@@ -30,15 +30,13 @@ class DiscordConnector(Connector):
     display_name = "Discord"
     kinds = ["message", "media", "link"]
     login_hint = (
-        "Paste a Discord token. A USER token (recommended) sees your DMs and every server: "
-        "install any 'token grabber' browser extension on discord.com, or open DevTools → Network, "
-        "refresh, and copy the Authorization header value from any request. "
-        "A BOT token also works but only covers servers it was invited to."
+        "Click Connect and log in as usual in the window that opens \u2014 the token is picked up from the logged-in session automatically. No extensions, no DevTools, no pasting. Advanced fallback: paste a USER token (sees DMs and every server); a BOT token also works but only covers servers it was invited to."
     )
     auth_fields = [
         ("token", "Token (user or bot)"),
         ("token_type", "Token type: user or bot (default user)"),
     ]
+    door = {"url": "https://discord.com/login", "mode": "localstorage", "pairs": [["token", "token"]], "defaults": {"token_type": "user"}}
     delete_delay = 0.45
 
     def _headers(self) -> dict:

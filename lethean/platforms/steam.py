@@ -51,13 +51,13 @@ class SteamConnector(Connector):
     kinds = ["profile", "review", "forum_post"]
     delete_delay = 0.6
     login_hint = (
-        "Log in to steamcommunity.com, then DevTools → Application → Cookies → copy the values of "
-        "the sessionid and steamLoginSecure cookies. Your SteamID is read from steamLoginSecure automatically."
+        "Click Connect and log in as usual in the window that opens \u2014 sessionid and steamLoginSecure are picked up from the session automatically. Your SteamID is read from steamLoginSecure."
     )
     auth_fields = [
         ("sessionid", "sessionid cookie value (steamcommunity.com)"),
         ("steam_login_secure", "steamLoginSecure cookie value (encodes your SteamID)"),
     ]
+    door = {"url": "https://store.steampowered.com/login/", "mode": "cookies_named", "pairs": [["sessionid", "sessionid"], ["steamLoginSecure", "steam_login_secure"]]}
 
     # -- helpers ------------------------------------------------------------------
     def _steamid(self) -> str:
