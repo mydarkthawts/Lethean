@@ -4,7 +4,7 @@ Everything runs in one process: FastAPI control panel + platform connectors +
 SQLite storage. Your credentials and content never leave this machine.
 """
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 # Single defining default-port constant (owner pick 2026-12-24: 4040 —
 # "404 twice: not found, twice"; 8787 collided with wrangler dev, RStudio

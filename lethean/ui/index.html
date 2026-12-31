@@ -1540,6 +1540,13 @@ async function checkBrokerMails(){
 // translated UI strings — to record a release, bump __version__ in lethean/__init__.py
 // and prepend an entry here; no catalog work needed.
 const CHANGELOG = [
+  {v:'1.3.0', date:'2026-12-30', items:[
+    'Reddit frictionless door (round 48): the 1.1.0 stance that Reddit stays setup-only is superseded for Reddit — Connect now opens a session door that harvests reddit_session plus the csrf_token/csv cookies from a logged-in window, and the connector then reads and deletes through the web app’s own .json and write endpoints with that csrf token. The OAuth route (free app, client id/secret) remains as the precise alternative; both are pinned by contract tests. Blocked traffic answers 403 and the connector says so verbatim instead of faking success.',
+    'eBay plan addendum (owner direction, round 48): the thin build gains a browser-assisted tier — page-level scrape and owner-paced automation in a visible window for listing management — as the frictionless default, alongside the official Sell API path; account closure keeps the assisted watch-browser playbook.',
+  ]},
+  {v:'1.2.1', date:'2026-12-30', items:[
+    'Roadmap hygiene (round 47): the eBay deletion-connector feasibility gate closed — verdict feasible (thin): official Sell API endListing via OAuth user token, assisted account-closure playbook through the existing watch-browser pattern, honest manual rows for the surfaces with no deletion API. The build is its own roadmap item; the wave-2 entry loses its eBay clause.',
+  ]},
   {v:'1.2.0', date:'2026-12-30', items:[
     'In-app Quick Start & FAQ visual guide (round 46): six key pages — home, public footprint, data brokers, data hygiene, templates, network — now carry lazy-loaded in-app-size screenshots (760 px webp copies from the sanitized-fixture capture pipeline, 21–30 KB each) served by a new /shots static route, with captions translated into all eight locales. Roadmap item retired.',
   ]},
@@ -1793,7 +1800,8 @@ const CHANGELOG = [
   ]},
 ];
 const ROADMAP = [
-  'Wave-2 adults backlog + connector vetting — unblocked by the owner’s live-IP sign-off (several residential/hotspot passes, results accepted): the Stripchat/BongaCams footer URLs (research/adults-wave2-feasibility.md), the eBay deletion connector (its portal is hCaptcha-walled even logged out — feasibility gate first) and Facebook Marketplace vetting',
+  'Wave-2 adults backlog + connector vetting — unblocked by the owner’s live-IP sign-off (several residential/hotspot passes, results accepted): the Stripchat/BongaCams footer URLs (research/adults-wave2-feasibility.md) and Facebook Marketplace vetting. The eBay gate closed in round 47 — its thin build is its own item below.',
+  'eBay thin connector build (gate passed, round 47): OAuth user-token connector — list the seller’s own active listings and end matched ones via the Sell API endListing mutation; assisted account-closure playbook (watch-browser prefill + human captcha and submit, status = login probe); honest manual rows for purchase history, messages and feedback. Owner direction (round 48): also build a browser-assisted tier — page-level scrape and owner-paced automation in a visible window for listing management — as the frictionless default. Confirm the Sell API production-key tier at build time.',
   'Connector-list status fan-out (/api/platforms) — renders never wait on it, and unconfigured webflow connectors answer instantly instead of probing live. Remaining for profiles with many CONFIGURED webflow connectors: a per-probe budget or stale-while-revalidate cache for the list endpoint',
 ];
 const CREDITS = [
