@@ -1597,7 +1597,7 @@ def _scan_with_watch_browser(identity: dict, push=None, audit: dict | None = Non
         from playwright.sync_api import sync_playwright
         from .brokers_browser import _launch
     except ImportError:
-        raise HTTPException(501, "Install it first: pip install playwright && playwright install chromium")
+        raise HTTPException(501, "Watch browser engine not ready — it installs automatically at startup; if this persists, reinstall requirements and restart")
     with sync_playwright() as pw:
         browser = _launch(pw, headless=False)
         audit_browser(prof, "footprint", "watch-scan")  # round 49: window audit trail
@@ -1649,7 +1649,7 @@ def capture_x_cookies(profile: str = "default"):
         from playwright.sync_api import sync_playwright  # optional dependency
         from .brokers_browser import _launch  # chromium -> system chrome -> firefox
     except ImportError:
-        raise HTTPException(501, "Install it first: pip install playwright && playwright install chromium")
+        raise HTTPException(501, "Watch browser engine not ready — it installs automatically at startup; if this persists, reinstall requirements and restart")
     audit_browser(prof, "x", "capture-cookies")  # round 49: window audit trail
     result: dict = {}
     with sync_playwright() as pw:
@@ -3313,7 +3313,7 @@ def _adults_browser_probe(site, handle: str) -> dict:
         from playwright.sync_api import sync_playwright
         from .brokers_browser import _launch
     except ImportError:
-        raise HTTPException(501, "Install it first: pip install playwright && playwright install chromium")
+        raise HTTPException(501, "Watch browser engine not ready — it installs automatically at startup; if this persists, reinstall requirements and restart")
     handle = handle.lstrip("@").strip("/")
     if not handle:
         raise HTTPException(400, "handle is required")

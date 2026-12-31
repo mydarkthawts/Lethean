@@ -79,8 +79,8 @@ def browser_available() -> tuple[bool, str]:
     try:
         from playwright.sync_api import sync_playwright  # noqa: F401
     except ImportError:
-        return False, ("playwright not installed — run: pip install playwright && "
-                       "playwright install chromium")
+        return False, ("watch browser engine not ready — it installs automatically at "
+                       "startup; if this persists, reinstall requirements and restart")
     return True, "ok"
 
 
@@ -90,7 +90,12 @@ def _launch(pw, headless: bool):
     Preference order: bundled Chromium -> system Chrome/Chromium -> Firefox as a
     last resort (some sandboxes/container seccomp profiles kill every
     Chrome-family binary but not Firefox).
+
+    LTHEAN_HEADLESS=1 forces every headed launch headless: automated and test
+    runs must never flash a visible window on the owner’s desktop (round 50).
     """
+    if not headless and os.environ.get("LTHEAN_HEADLESS") == "1":
+        headless = True
     errors = []
     try:
         return pw.chromium.launch(headless=headless)
@@ -347,8 +352,8 @@ def submit_with_browser(broker, identity: dict, headless: bool = True,
     a failure with a hint to open the page and finish by hand.
     """
     if sync_playwright is None:
-        return "failed", ("install it first: pip install playwright && "
-                          "playwright install chromium")
+        return "failed", ("watch browser engine missing — it installs automatically at "
+                          "startup; if this persists, reinstall requirements and restart")
     if not any(identity.get(k) for k in ("name", "email")):
         return "failed", "set your name and/or email on the Footprint page first"
 

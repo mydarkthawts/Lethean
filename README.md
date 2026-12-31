@@ -38,7 +38,7 @@ and archives all live on your own disk.
 **Prerequisites:** Python 3.11+ (actively tested on 3.13 and 3.15) on Linux, macOS or Windows.
 
 ```bash
-$ pip install -r requirements.txt     # fastapi uvicorn httpx pydantic (scapy & friends are optional)
+$ pip install -r requirements.txt     # fastapi uvicorn httpx pydantic playwright telethon keyring (scapy & friends optional)
 $ python run.py
   Lethean is running:  http://127.0.0.1:4040
 ```
@@ -174,7 +174,7 @@ On top of that:
 * **Disappearing Mode** — a scheduler thread re-runs enabled rules at most once per 24 h
   while the server runs ("keep last N days" retention).
 * **Stats** — items on file / present / deleted, by type, plus a 30-day deletion chart.
-* **Browser login capture** (optional `playwright`) — for X/Twitter, a real Chromium window
+* **Browser login capture** (bundled `playwright` — the Chromium engine downloads automatically at first start) — for X/Twitter, a real Chromium window
   opens for you to log in once and the cookies are captured automatically — no DevTools
   digging. For twelve cookie-auth connectors (the three 3D-printing/makers & commerce flows
   plus ChatGPT, Claude, Grok, Perplexity, TikTok, Quora, Medium, Disqus and Hacker News)
@@ -187,8 +187,8 @@ On top of that:
   reputation check (free API key) and live web search on two engines
   (DuckDuckGo + Bing), including targeted operator sweeps for paste-site leaks,
   forgotten public cloud buckets and leaked documents. Since v0.4.25 the web-search leg can
-  also run through **Mojeek in a real watch-browser window** (optional `playwright`
-  dependency) so any CAPTCHA is solved by hand — the same pattern as the brokers' watch mode.
+  also run through **Mojeek in a real watch-browser window** (bundled `playwright` —
+  engine auto-installs at first start) so any CAPTCHA is solved by hand — the same pattern as the brokers' watch mode.
   Since v0.4.26 each handle additionally runs a **username enumeration** across GitHub,
   GitLab, Docker Hub, Mastodon, Keybase, Hacker News, Twitch and Telegram. Hits are
   stored with first/last-seen timestamps; re-scans flip vanished hits to `removed`, so
@@ -222,7 +222,7 @@ On top of that:
   link + one-click status tracking). Confirmations are
   detected by polling the mailboxes you already connected (Gmail/Outlook/Proton).
   A ⭐ **top-priority** tab lists the starred removals that cascade to many smaller
-  sites. Needs `pip install playwright && playwright install chromium` for the browser method.
+  sites. The browser method’s Chromium engine installs automatically at first start (logged in Settings → Logs).
 * **Data hygiene** — the four-step identity workflow in one view:
   * **Credit & Reports** — credit freezes, 7-year fraud alerts and the FCRA
     prescreen opt-out at Equifax/Experian/TransUnion plus the minor bureaus
@@ -320,7 +320,7 @@ plaintext, even in a decrypted DB dump. And a good deal of the credential-huntin
 already handled in-app:
 
 * **X/Twitter** — the auto-capture button opens a real login window; the cookies are
-  captured for you (optional `playwright`).
+  captured for you (bundled `playwright`).
 * **One-click OAuth** — Reddit (in-app flow), Twitch, Spotify, Strava, SoundCloud,
   DeviantArt, Flickr and Microsoft Teams (device login) need an app id at most, then an
   **Authorize** button; Stack Exchange finishes with an in-app Authorize too.
@@ -339,7 +339,7 @@ on the roadmap. No subscription and no third-party server appears anywhere in th
 
 | Platform | What you paste | How to get it |
 |---|---|---|
-| **X/Twitter** | `auth_token` + `ct0` cookies | DevTools → Application → Cookies on x.com, or the auto-capture button (needs optional `playwright`). Deletes your posts/reposts, **un-likes your likes**, and deletes **DMs** (per-message) — all off the same session cookie, no API subscription |
+| **X/Twitter** | `auth_token` + `ct0` cookies | DevTools → Application → Cookies on x.com, or the auto-capture button (needs `playwright` — bundled). Deletes your posts/reposts, **un-likes your likes**, and deletes **DMs** (per-message) — all off the same session cookie, no API subscription |
 | **Facebook** | user access token (+ app id/secret) | One-time: create a free app at developers.facebook.com → OAuth dialog with `user_posts` scope → copy the token. With app id+secret pasted too, short-lived tokens auto-upgrade to 60-day ones. Deletes your timeline posts **and every comment you left on other people's posts** (`/me/feed` + `/me/comments`; same `user_posts` permission) |
 | **Instagram** | user access token (+ app id/secret) | Same Meta app family, but scopes `instagram_basic,pages_show_list`. Your IG account must be Creator/Business (free in-app switch) and linked to a Facebook Page — Connect walks `/me/accounts` to find the linked account automatically. Deletes your published posts/reels/carousels (the only Meta API path that can delete). Comments you left elsewhere aren't exposed by the current Graph API |
 | **LinkedIn** | `li_at` + `JSESSIONID` cookies | Log in to linkedin.com, DevTools → Application → Cookies. Uses the same internal Voyager API the logged-in web app uses; re-paste every few weeks when the cookie expires. Deletes your posts, **DMs** (via the Dash messenger GraphQL queries the web inbox uses — deletion is conversation-granular: removing any message in a thread removes the whole thread) and **follows** |
@@ -563,7 +563,7 @@ copyleft text lands in this tree even though the optional scapy backend is GPL-2
 | [pydantic](https://docs.pydantic.dev) | request models | MIT |
 | [bcrypt](https://github.com/pyca/bcrypt) | Proton Mail SRP password hash | Apache-2.0 / MIT |
 | [Telethon](https://docs.telethon.dev) *(optional)* | Telegram MTProto connector | MIT (runtime import only) |
-| [Playwright](https://playwright.dev) *(optional)* | X cookie auto-capture + data-broker browser opt-outs | Apache-2.0 |
+| [Playwright](https://playwright.dev) | Watch/prefill/verify windows, X cookie auto-capture, browser opt-outs, reverse-image search — Chromium engine auto-installs at first start | Apache-2.0 |
 | [Scapy](https://github.com/secdev/scapy) *(optional)* | LAN scanner: true-ARP + mDNS backend | GPL-2.0 (lazy runtime import, never vendored — the zero-dependency fallback runs without it) |
 | [keyring](https://github.com/jaraco/keyring) *(optional)* | OS-keyring storage for the Tier-1 machine key | not declared upstream — no LICENSE file in the repo or PyPI metadata; optional, with a 0600-file fallback |
 

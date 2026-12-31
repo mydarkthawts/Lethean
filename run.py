@@ -20,6 +20,49 @@ import uvicorn  # noqa: E402
 from lethean.server import store  # noqa: E402
 
 
+def _ensure_watch_browser():
+    """Owner rule (2026-12-30): dependencies must be ready in the first go — no
+    feature may wall the user behind a manual install mid-flow. playwright is a
+    hard requirement now; its Chromium build downloads once, here, in the
+    background, and every attempt lands in the activity trail (Settings → Logs).
+    Quiet when the engine is already present; the daemon thread never blocks
+    startup and a failure only ever costs the watch features their window until
+    the next start."""
+    import subprocess
+    import sys
+    import threading
+
+    def _run():
+        try:
+            r = subprocess.run([sys.executable, "-m", "playwright", "install", "chromium"],
+                               capture_output=True, text=True, timeout=1800)
+        except Exception as e:  # noqa: BLE001 — a broken check must never break the app
+            try:
+                store.add_activity("system", "CHECK", "/watch-browser", 500)
+            except Exception:  # noqa: BLE001
+                pass
+            print(f"[startup] watch-browser check error: {e}")
+            return
+        try:
+            store.add_activity("system", "CHECK", "/watch-browser",
+                               200 if r.returncode == 0 else 500)
+        except Exception:  # noqa: BLE001
+            pass
+        out = (r.stdout or "") + (r.stderr or "")
+        if r.returncode != 0:
+            tail = [ln for ln in out.splitlines() if ln.strip()]
+            print(f"[startup] watch browser engine missing: "
+                  f"{tail[-1] if tail else 'unknown error'} — watch/prefill/verify "
+                  "windows need it; reinstall requirements if this persists")
+        elif "ownload" in out:
+            print("[startup] watch browser engine installed (one-time download)")
+
+    threading.Thread(target=_run, daemon=True, name="watch-browser-setup").start()
+
+
+_ensure_watch_browser()
+
+
 def _auto_lock():
     """On exit, seal the database back to disk if it was left unlocked."""
     try:
