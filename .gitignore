@@ -1,0 +1,10 @@
+# data & secrets never ship
+lethean-data/
+lethean-data-*/
+.machine.key
+*.log
+.instance.lock
+.scheduler.lock
+__pycache__/
+*.pyc
+.DS_Store
