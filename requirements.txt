@@ -1,0 +1,39 @@
+# Core runtime dependencies — everything here is REQUIRED for a full install.
+fastapi>=0.110
+python-multipart>=0.0.9  # REQUIRED: FastAPI Form() endpoints (login/consent forms) raise at startup without it
+uvicorn[standard]>=0.29
+httpx[http2]>=0.27
+pydantic>=2.6
+bcrypt>=4.0            # Proton Mail connector: SRP login (imported lazily inside
+                       # the connector — the other platforms run fine without it,
+                       # but Proton login cannot work without it; small C extension,
+                       # wheels for every OS)
+cryptography>=42.0     # REQUIRED: PQ sealing (pqcrypto/mlkem), sealed archives, .lethean backups
+playwright>=1.40       # REQUIRED (no install walls): watch/prefill/verify
+                       # windows, browser-mode broker opt-outs, X cookie capture, in-app
+                       # reverse-image search. The Chromium build itself downloads automatically
+                       # at first start (logged in Settings → Logs); manual equivalent:
+                       # playwright install chromium
+telethon>=1.38         # REQUIRED: Telegram connector (pure Python; imported lazily on first use)
+keyring>=25            # REQUIRED: OS-keyring storage for the Tier-1 machine secret; the 0600
+                       # .machine.key fallback still runs when no backend exists or
+                       # LTHEAN_NO_KEYRING=1
+
+# ---- Optional dependencies (graceful degradation — no feature walls) ---------
+# Each unlocks depth, not function; the app starts and runs without any of them.
+# (note: `pip install -r requirements.txt[extra]` syntax does NOT work for plain
+#  requirements files — real extras would need a pyproject.toml.)
+
+# Network scanner extras: true ARP sweeps + mDNS hostnames (BSD-3, pure Python).
+# NOT promoted to required on purpose: the scanner falls back to parallel ping +
+# the OS ARP table automatically, and on Windows the ARP-level sweep additionally
+# needs Npcap — an OS driver pip cannot install — so forcing scapy there could
+# make the scan WORSE than the honest fallback.
+# scapy>=2.5
+
+# Proton Mail: cryptographically verifies the SRP modulus signature from Proton.
+# OPTIONAL: imported under try/ImportError — without it login still works
+# and the connector falls back to extracting the modulus unsigned.
+# python-gnupg>=1.3
+# proton-client>=0.5   # ships the Proton signing key used for that verification
+
